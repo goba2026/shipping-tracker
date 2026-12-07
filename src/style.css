@@ -11,6 +11,15 @@
   --danger: #b91c1c;
   --chip-bg: #e0e9ff;
   --chip-text: #1e3a8a;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --warn: #92400e;
+  --warn-bg: #fef3c7;
+  --warn-border: #f59e0b;
+  --bad-bg: #fee2e2;
+  --bad: #991b1b;
+  --header-bg: #2563eb;
+  --header-text: #ffffff;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
@@ -26,10 +35,21 @@
     --danger: #f87171;
     --chip-bg: #22305a;
     --chip-text: #cdd9ff;
+    --ok: #86efac;
+    --ok-bg: #14301f;
+    --warn: #fde68a;
+    --warn-bg: #3a2c0a;
+    --warn-border: #b7791f;
+    --bad-bg: #3b1515;
+    --bad: #fecaca;
+    --header-bg: #0f172a;
+    --header-text: #e6eaf2;
   }
 }
 
-* { box-sizing: border-box; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: rgb(37 99 235 / 0.18); }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 body {
   margin: 0;
@@ -37,16 +57,42 @@ body {
   color: var(--text);
   line-height: 1.45;
   font-size: 1rem;
-  /* keep content clear of notches and the home bar */
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch; /* momentum scrolling on older iOS */
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
 }
+body.sheet-open { overflow: hidden; }
 
-#app { max-width: 40rem; margin: 0 auto; padding: 1rem; }
+#app { max-width: 40rem; margin: 0 auto; padding: 0 1rem calc(6rem + env(safe-area-inset-bottom)); }
 
-h1 { margin: 0.5rem 0 0; font-size: 1.6rem; }
-h2 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; }
-.sub, .note, .hint, .pkg-date, .pkg-number { color: var(--muted); }
-.sub { margin: 0.25rem 0 1rem; }
+/* The status bar is translucent in the installed app, so the header paints under it. */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0 -1rem 1rem;
+  padding: calc(0.75rem + env(safe-area-inset-top)) 1rem 0.75rem;
+  background: var(--header-bg);
+  color: var(--header-text);
+}
+.title-block { min-width: 0; }
+h1 { margin: 0; font-size: 1.5rem; line-height: 1.2; }
+h2 { font-size: 1.15rem; margin: 0; }
+.sub { margin: 0.15rem 0 0; font-size: 0.9rem; opacity: 0.85; }
+.note, .hint, .pkg-date, .pkg-number { color: var(--muted); }
+.note { font-size: 0.9rem; margin-top: 1.5rem; }
+
+.icon-btn {
+  flex: none;
+  width: 48px; height: 48px; padding: 0;
+  border-radius: 50%;
+  font-size: 1.6rem; line-height: 1;
+  background: rgb(255 255 255 / 0.16);
+  color: inherit;
+  border: 1px solid rgb(255 255 255 / 0.35);
+}
 
 form {
   background: var(--card);
@@ -61,33 +107,43 @@ label { font-weight: 600; font-size: 0.95rem; }
 
 input, select, button { font: inherit; }
 
+/* font-size 16px or more, so iOS Safari never zooms in when a field is focused */
 input, select {
   width: 100%;
   min-height: 48px;
   padding: 0.5rem 0.75rem;
+  font-size: 1rem;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--bg);
   color: var(--text);
 }
+#number { min-height: 56px; font-size: 1.15rem; letter-spacing: 0.02em; }
 
-input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible {
+input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible, summary:focus-visible, .pkg:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
+
+.paste-row { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; align-items: stretch; }
+.paste-btn { min-width: 5.5rem; min-height: 56px; font-weight: 700; font-size: 1.05rem; background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.paste-note { margin: 0; font-size: 0.95rem; color: var(--warn); background: var(--warn-bg); border-radius: 10px; padding: 0.5rem 0.75rem; }
 
 .carrier-row { display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 0.75rem; align-items: center; margin-top: 0.25rem; }
 .carrier-row .chip { grid-column: 1 / -1; justify-self: start; }
 
 button {
   min-height: 48px;
+  min-width: 48px;
   padding: 0.5rem 1rem;
   border-radius: 10px;
   border: 1px solid var(--border);
   background: var(--card);
   color: var(--text);
   cursor: pointer;
+  touch-action: manipulation; /* no double-tap-to-zoom delay */
 }
+button:disabled { opacity: 0.6; cursor: default; }
 button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 600; margin-top: 0.5rem; }
 button.delete { color: var(--danger); }
 
@@ -99,6 +155,7 @@ button.delete { color: var(--danger); }
   color: var(--chip-text);
   font-size: 0.85rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .hint { margin: 0; font-size: 0.9rem; }
@@ -111,22 +168,92 @@ select.needs-choice { outline: 3px solid var(--danger); outline-offset: 2px; }
 .message { margin: 0; min-height: 1.4em; }
 .message.error { color: var(--danger); font-weight: 600; }
 
+/* "N packages need you" strip */
+.needs-strip {
+  display: block; width: 100%; margin: 0 0 1rem; min-height: 52px;
+  text-align: left; font-weight: 700; font-size: 1.05rem;
+  background: var(--warn-bg); color: var(--warn); border: 2px solid var(--warn-border);
+}
+.needs-strip::before { content: '⚠️ '; }
+
+.list-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin: 1.5rem 0 0.25rem; }
+.refresh-note { margin: 0 0 0.5rem; min-height: 1.4em; color: var(--muted); font-size: 0.95rem; }
+
 .packages { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
-.pkg { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 0.9rem 1rem; display: grid; gap: 0.3rem; }
+.pkg { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 0.9rem 1rem; display: grid; gap: 0.4rem; }
+.pkg.has-actions { border-color: var(--warn-border); border-width: 2px; }
+.pkg.highlight { box-shadow: 0 0 0 4px var(--accent); }
 .pkg-head { display: flex; justify-content: space-between; gap: 0.5rem; align-items: flex-start; }
 .pkg-title, .pkg-number { overflow-wrap: anywhere; }
 .pkg-number { font-size: 0.9rem; font-variant-numeric: tabular-nums; }
 .pkg-date { font-size: 0.9rem; }
-.pkg-actions { display: flex; gap: 0.75rem; align-items: center; justify-content: space-between; margin-top: 0.4rem; flex-wrap: wrap; }
+.pkg-actions { display: flex; gap: 0.5rem 0.75rem; align-items: center; justify-content: space-between; margin-top: 0.4rem; flex-wrap: wrap; }
 .track-link { color: var(--accent); font-weight: 600; min-height: 48px; display: inline-flex; align-items: center; }
+button.refresh { font-weight: 600; min-height: 48px; border-color: var(--accent); color: var(--accent); }
+.refresh-all { min-height: 44px; font-weight: 600; border-color: var(--accent); color: var(--accent); }
+
+/* needs-you banners */
+.action-banner {
+  display: grid; grid-template-columns: auto 1fr; gap: 0.25rem 0.75rem; align-items: center;
+  background: var(--warn-bg); color: var(--warn); border: 2px solid var(--warn-border);
+  border-radius: 12px; padding: 0.75rem;
+}
+.action-icon { font-size: 1.6rem; line-height: 1; }
+.action-body { display: grid; gap: 0.1rem; }
+.action-title { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.action-msg { font-weight: 600; color: var(--text); }
+.action-link {
+  grid-column: 1 / -1; min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 10px; background: var(--accent); color: var(--accent-text); font-weight: 700; text-decoration: none; padding: 0 1rem;
+}
+
+/* status */
+.status-row { display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; align-items: center; }
+.updated { color: var(--muted); font-size: 0.9rem; }
+.status-chip { display: inline-block; padding: 0.2rem 0.8rem; border-radius: 999px; font-weight: 700; font-size: 0.9rem; background: var(--chip-bg); color: var(--chip-text); }
+.status-chip.stage-delivered { background: var(--ok-bg); color: var(--ok); }
+.status-chip.stage-exception, .status-chip.stage-returned { background: var(--bad-bg); color: var(--bad); }
+.status-chip.stage-available_for_pickup { background: var(--warn-bg); color: var(--warn); }
+.last-event, .location, .eta, .status-note { margin: 0; }
+.eta { font-weight: 700; }
+.status-note { color: var(--muted); }
+.refresh-error { margin: 0; color: var(--danger); font-weight: 600; }
+.refresh-info { margin: 0; color: var(--muted); }
+
+.steps { list-style: none; margin: 0.25rem 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.25rem; }
+.step { position: relative; display: grid; justify-items: center; gap: 0.3rem; text-align: center; font-size: 0.75rem; color: var(--muted); }
+.step-dot { width: 100%; height: 8px; border-radius: 4px; background: var(--border); }
+.step.done .step-dot { background: var(--ok); }
+.step.current .step-dot { background: var(--accent); }
+.step.current { color: var(--text); font-weight: 700; }
+.steps-problem .step.current .step-dot { background: var(--danger); }
+.step-name { overflow-wrap: anywhere; }
+
+.timeline summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; color: var(--accent); }
+.events { list-style: none; margin: 0; padding: 0 0 0 0.25rem; display: grid; gap: 0.6rem; border-left: 3px solid var(--border); }
+.events li { display: grid; gap: 0.1rem; padding-left: 0.75rem; }
+.events time { font-size: 0.85rem; color: var(--muted); }
+.event-loc { font-size: 0.85rem; color: var(--muted); }
 
 .empty { color: var(--muted); background: var(--card); border: 1px dashed var(--border); border-radius: 14px; padding: 1rem; }
-.note { font-size: 0.9rem; margin-top: 1.5rem; }
+
+/* sticky action bar for a number found on the clipboard */
+.found-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  max-width: 40rem; margin: 0 auto;
+  padding: 0.75rem calc(1rem + env(safe-area-inset-right)) calc(0.75rem + env(safe-area-inset-bottom)) calc(1rem + env(safe-area-inset-left));
+  background: var(--card); border-top: 2px solid var(--accent);
+  box-shadow: 0 -4px 16px rgb(0 0 0 / 0.15);
+}
+.found-text { font-weight: 600; overflow-wrap: anywhere; min-width: 0; }
+.found-bar .primary { margin: 0; min-width: 6rem; flex: none; }
 
 .toast {
   position: fixed;
-  left: 1rem; right: 1rem;
+  left: calc(1rem + env(safe-area-inset-left)); right: calc(1rem + env(safe-area-inset-right));
   bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 30;
   max-width: 36rem; margin: 0 auto;
   display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
   background: var(--text); color: var(--bg);
@@ -134,9 +261,56 @@ select.needs-choice { outline: 3px solid var(--danger); outline-offset: 2px; }
   box-shadow: 0 4px 16px rgb(0 0 0 / 0.3);
 }
 .toast[hidden], [hidden] { display: none !important; }
-.link-button { background: none; border: none; color: inherit; text-decoration: underline; font-weight: 700; }
+.link-button { background: none; border: none; color: inherit; text-decoration: underline; font-weight: 700; min-height: 44px; }
+
+/* settings sheet */
+/* A native <dialog> opened with showModal(); the dim layer is its ::backdrop. It fills the screen so a tap outside the panel lands on it. */
+dialog.sheet {
+  position: fixed; inset: 0; z-index: 40;
+  display: none;
+  width: 100%; max-width: none; height: 100%; max-height: none;
+  margin: 0; padding: 0; border: 0; background: transparent; color: inherit;
+  overscroll-behavior: contain;
+}
+dialog.sheet[open] { display: flex; align-items: flex-end; justify-content: center; }
+dialog.sheet::backdrop { background: rgb(0 0 0 / 0.5); }
+.sheet-panel {
+  width: 100%; max-width: 40rem; max-height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  display: grid; gap: 0.5rem;
+  background: var(--card); color: var(--text);
+  border-radius: 18px 18px 0 0;
+  /* top inset too: in landscape or a tall panel the content must clear the notch / status bar */
+  padding: calc(1rem + env(safe-area-inset-top)) calc(1rem + env(safe-area-inset-right)) calc(1rem + env(safe-area-inset-bottom)) calc(1rem + env(safe-area-inset-left));
+}
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+button[aria-disabled='true'] { opacity: 0.6; cursor: progress; }
+.sheet-panel .note { margin: 0; }
+.sheet-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 0.5rem; margin-top: 0.5rem; }
+.sheet-actions .primary { margin: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
   button { transition: transform 0.05s; }
   button:active { transform: scale(0.98); }
+  html { scroll-behavior: smooth; }
+}
+
+/* very narrow phones (iPhone SE / small Android) */
+@media (max-width: 359px) {
+  #app { padding-left: 0.75rem; padding-right: 0.75rem; }
+  .app-header { margin-left: -0.75rem; margin-right: -0.75rem; padding-left: 0.75rem; padding-right: 0.75rem; }
+  h1 { font-size: 1.3rem; }
+  .sub { display: none; }
+  .paste-btn { min-width: 4.5rem; }
+  .step { font-size: 0.68rem; }
+  .pkg-head { flex-direction: column; }
+}
+
+/* landscape phones: short screens, so keep the sheet and bars compact */
+@media (orientation: landscape) and (max-height: 500px) {
+  dialog.sheet[open] { align-items: center; }
+  .sheet-panel { border-radius: 14px; max-height: 100%; }
+  .found-bar { padding-top: 0.4rem; padding-bottom: calc(0.4rem + env(safe-area-inset-bottom)); }
 }

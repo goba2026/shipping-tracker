@@ -15,7 +15,9 @@ export default defineConfig({
             name: 'Parcel Tracker',
             short_name: 'Parcels',
             description: 'A free, ad-free, private list of your packages.',
+            id: './',
             display: 'standalone',
+            orientation: 'portrait-primary',
             start_url: './',
             scope: './',
             theme_color: '#2563eb',
@@ -30,6 +32,8 @@ export default defineConfig({
             // Precache the whole app shell so it opens offline.
             globPatterns: ['**/*.{js,css,html,png,svg,webmanifest}'],
             navigateFallback: 'index.html',
+            // /track belongs to the Worker, never to the offline app shell.
+            navigateFallbackDenylist: [/^\/track/],
           },
         }),
       ],

@@ -1,5 +1,6 @@
 import { normalizeNumber } from '../carriers/detect';
 import { CARRIERS } from '../carriers/registry';
+import { sanitizeStatus } from '../status/sanitize';
 import type { Package } from './types';
 
 /** The subset of the Web Storage API we use (lets tests inject a fake). */
@@ -55,6 +56,7 @@ export function sanitizePackage(v: unknown): Package | null {
   const carrier =
     typeof v.carrier === 'string' && Object.hasOwn(CARRIERS, v.carrier) ? (v.carrier as Package['carrier']) : 'unknown';
   const label = typeof v.label === 'string' && !LONE_SURROGATE.test(v.label) ? v.label : undefined;
+  const status = sanitizeStatus(v.status); // old rows without (or with unusable) status just have none
   return {
     id: v.id,
     number,
@@ -62,7 +64,7 @@ export function sanitizePackage(v: unknown): Package | null {
     carrierSource: v.carrierSource === 'manual' ? 'manual' : 'detected',
     ...(label !== undefined ? { label } : {}),
     addedAt: v.addedAt,
-    ...(isRecord(v.status) ? { status: v.status as unknown as NonNullable<Package['status']> } : {}),
+    ...(status ? { status } : {}),
   };
 }
 

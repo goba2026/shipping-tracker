@@ -26,13 +26,46 @@ describe('storage', () => {
     expect(createStorage(new MemoryStorage()).load()).toEqual([]);
   });
 
-  it('keeps status data it does not understand yet', () => {
+  it('round-trips a saved live status', () => {
     const mem = new MemoryStorage();
     const withStatus = pkg('AAA', {
-      status: { source: 'manual', fetchedAt: 'x', stage: 'in_transit', events: [], actions: [] },
+      status: {
+        number: 'AAA',
+        carrier: 'ups',
+        source: 'ship24',
+        fetchedAt: '2026-12-01T10:00:00.000Z',
+        status: 'in_transit',
+        lastEvent: 'Departed facility',
+        eta: '2026-12-09',
+        events: [{ at: '2026-12-01T09:00:00.000Z', text: 'Departed facility', location: 'Leeds, GB' }],
+        needsAction: [],
+      },
     });
     createStorage(mem).save([withStatus]);
     expect(createStorage(mem).load()).toEqual([withStatus]);
+  });
+
+  it('loads old rows without status, and drops a status it cannot use without losing the row', () => {
+    const mem = new MemoryStorage();
+    const row = { id: 'a', number: 'AAA111', carrier: 'ups', carrierSource: 'detected', addedAt: '2026-01-01T00:00:00.000Z' };
+    mem.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        version: 1,
+        packages: [
+          row,
+          { ...row, id: 'b', number: 'BBB222', status: { source: 'manual', stage: 'in_transit' } },
+          { ...row, id: 'c', number: 'CCC333', status: 'garbage' },
+          { ...row, id: 'd', number: 'DDD444', status: { source: 'ship24', fetchedAt: '2026-01-02T00:00:00Z', status: 'weird', events: [{ nope: 1 }, { at: 'bad', text: 'x' }], needsAction: 'x' } },
+        ],
+      }),
+    );
+    const loaded = createStorage(mem).load();
+    expect(loaded).toHaveLength(4);
+    expect(loaded[0]!.status).toBeUndefined();
+    expect(loaded[1]!.status).toBeUndefined();
+    expect(loaded[2]!.status).toBeUndefined();
+    expect(loaded[3]!.status).toMatchObject({ status: 'unknown', events: [], needsAction: [] });
   });
 
   it('corrupt JSON: does not throw, starts empty, backs up the raw text', () => {

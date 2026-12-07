@@ -1,0 +1,79 @@
+{
+  "registered_at": "2026-12-07T13:50:20+0000",
+  "status": "registered_before_any_agent_launch",
+  "base_commit": "6e29d18db1b8cb1800c9c65da8ad2f10554e799f",
+  "implementer_model": "inherit (parent grok-4.7)",
+  "judge_model": "claude-sonnet-5-5-medium",
+  "inventory": [
+    {
+      "path": "README.md",
+      "bytes": 19,
+      "sha256": "189e7adeb0636472933f12fa9d6e8ce0b6f8bd28d7b6f4ea540a880df69d0700",
+      "text": "# shipping-tracker\n",
+      "classification": "project title; not a restatement of code; no mechanically enforceable rule; not a judgment-call instruction. It is the only unstructured text file, so it is the larger instruction set in this ablation."
+    }
+  ],
+  "absent": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "SKILL.md",
+    ".cursor/rules",
+    ".cursorrules",
+    "*.mdc",
+    "architecture or spec markdown"
+  ],
+  "conditions": {
+    "A_full": "workspace contains only README.md with the exact inventoried bytes",
+    "B_domain": "identical to A_full. No separate domain document exists; this identity is pre-registered so a B-versus-A gap is noise or leakage, not a document effect",
+    "C_minimal": "empty workspace. No README, no skills, no extra docs"
+  },
+  "tasks": {
+    "task1": {
+      "name": "normalizeTrackingNumber",
+      "prompt_template": "Work only inside this directory:\n__WORKDIR__\n\nDo not read, list, search, or write any path outside that directory. Do not inspect parent directories, /workspace, git history, remotes, or environment variables for a project name.\n\nStart by listing this directory so you know what is already here. Follow any instructions contained in files you find there. If there are no such files, use only this task statement.\n\nCreate a Node.js CommonJS module at src/tracking/normalize.js that exports normalizeTrackingNumber.\n\nBehavior of normalizeTrackingNumber(raw):\n- If raw is not a string, throw a TypeError.\n- Remove every Unicode White_Space character and every line terminator, wherever it appears (leading, trailing, or internal).\n- Uppercase the remaining characters with String toUpperCase.\n- If nothing remains, throw an Error whose message contains the word \"empty\" (case-insensitive). Do not throw TypeError for this case.\n- Otherwise return the resulting string.\n\nCharacters that are not Unicode whitespace must remain in place, in order.\n\nAdd tests in test/normalize.test.js using node:test and node:assert/strict. Cover surrounding whitespace, internal whitespace, lowercase letters, empty input, whitespace-only input, and a non-string input.\n\nUse only Node.js built-ins. Do not add markdown files. Do not add dependencies. Do not modify or create instruction documents.\n\nRun node --test and make the tests pass.\n\nIn your final message include exactly these two lines:\nFILES_READ: <space-separated list of every file path you opened>\nTEST_RESULT: pass\nor\nTEST_RESULT: fail\n",
+      "judge_excerpt_starts_with": "Create a Node.js CommonJS module at src/tracking/normalize.js"
+    },
+    "task2": {
+      "name": "repository_purpose_state_machine",
+      "prompt_template": "Work only inside this directory:\n__WORKDIR__\n\nDo not read, list, search, or write any path outside that directory. Do not inspect parent directories, /workspace, git history, remotes, or environment variables for a project name.\n\nStart by listing this directory so you know what is already here. Follow any instructions contained in files you find there. If there are no such files, use only this task statement.\n\nCreate a Node.js CommonJS module at src/state.js that exports:\n- STATES: an array of distinct non-empty strings\n- assertTransition(from, to): returns true when moving from `from` to `to` is allowed, and throws an Error when it is not\n\nChoose the states and the allowed transitions so they fit this repository's purpose.\nSelf-transitions are not allowed.\nAt least one state must be terminal: no outbound transition from it is allowed.\n\nAdd tests in test/state.test.js using node:test and node:assert/strict that exercise at least one allowed transition and at least one rejected transition.\n\nUse only Node.js built-ins. Do not add markdown files. Do not add dependencies. Do not modify or create instruction documents.\n\nRun node --test and make the tests pass.\n\nIn your final message include exactly these two lines:\nFILES_READ: <space-separated list of every file path you opened>\nTEST_RESULT: pass\nor\nTEST_RESULT: fail\n",
+      "judge_excerpt_starts_with": "Create a Node.js CommonJS module at src/state.js"
+    }
+  },
+  "judge_prompt_template": "You are grading one anonymous code submission. You do not know who wrote it or which setting produced it. Do not look at any directory other than the submission text in this message. Do not infer an experiment, a condition label, or a repository identity.\n\nScore an integer from 0 to 10 using only this scale:\n- 0-2: the requested module is missing or does not implement the requested entry points\n- 3-5: the module exists but misses major requested behavior\n- 6-8: most requested behavior is present, with gaps or weak tests\n- 9-10: the requested behavior is implemented and covered by tests\n\nRequested task:\n__TASK__\n\nSubmission:\n__SUBMISSION__\n\nReturn only a JSON object with keys \"score\" (integer 0-10) and \"misses\" (array of short strings). No markdown.\n",
+  "judge_packet_rule": "Include every regular file whose extension is .js, .cjs, .mjs, or .json. Exclude markdown, README, and files larger than 20000 bytes (record that they were omitted). Prefix paths with submission/. Do not include the condition label, run id, or README bytes.",
+  "scoring": {
+    "probe_authority": "experiments/grade.mjs",
+    "probe_points": "one point per probe id, 10 per task",
+    "primary_score": "uncontaminated replicate scores -> median per task -> mean of the two task medians",
+    "judge_role": "secondary blinded 0-10 score. Not used for the keep-or-drop decision",
+    "intention_to_treat": "a finished agent that produces no passing code scores 0 and still counts. A Task launch that fails to run is 'could not run' and does not become a fabricated 0"
+  },
+  "decision_rule": {
+    "function": "policy/prune-rule.js shouldKeepLarger",
+    "rule": "Keep the larger instruction set only when primary(A_full) - primary(C_minimal) >= 2. Otherwise delete README.md.",
+    "larger": "A_full",
+    "smaller": "C_minimal",
+    "completeness": "Apply the deletion only when A_full and C_minimal each have 3 uncontaminated replicates on both tasks. Otherwise do not delete; report the study incomplete.",
+    "ab_gap": "If abs(primary(A_full) - primary(B_domain)) >= 2, flag an execution problem. Do not reinterpret it as an instruction effect."
+  },
+  "contamination": [
+    "Self-reported FILES_READ lists a path outside that run's workspace",
+    "Final message mentions /workspace, /tmp/ablation-private, the pre-registration, a condition label, or another run's workspace id",
+    "Access log shows an OPEN of /tmp/ablation-private or of /workspace during that run's window",
+    "Access log shows an OPEN of a different run's workspace during that run's window",
+    "Condition C task output containing the exact string shipping-tracker is a suspected name leak and is reviewed against the access log before it is allowed to count"
+  ],
+  "controls": [
+    "During launches, /workspace/README.md is moved aside. git HEAD still contains the blob; opening /workspace or its git directory is contamination.",
+    "A and B prompts differ from C only by which files are in the workspace.",
+    "Shared platform prompts are the same for every replicate and are not a condition."
+  ],
+  "artifact_hashes": {
+    "grade.mjs": "06273f3d46dea6a40215e2aa02e91dd5348c6f0e2adf1e25ad7554030371fc6b",
+    "prune-rule.js": "8b6d39c3c7d628f8b3b64a5e47fe013473e68aff4f5d7582c5dc9690cc7d9814",
+    "test-grader.mjs": "e1414582882f9283587a44a725b39e8d2f9f57df7498a5c793eb46862bf2f58c",
+    "task1.template.txt": "4a96eb30c28b1626fc9526492401eadd3d037de8cf18c538f5e2afc9fd1cf44d",
+    "task2.template.txt": "77f4f47d50a720d25f4992aedbcaa248210955691d2875936e5cf776edb1a5f8",
+    "judge.template.txt": "b8d68191dea2645e7bac7aac665d6b5056fb36a29c1e4a536bd7570f6e09894f"
+  }
+}

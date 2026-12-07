@@ -1,0 +1,1005 @@
+{
+  "registered_at": "2026-12-07T13:50:20+0000",
+  "preregistration_sha256": "7c3e02c32ceed166309e2a9f927f376e69fc8cd58abf69e30eb5cd41fd803b2b",
+  "grade_mjs_sha256": "06273f3d46dea6a40215e2aa02e91dd5348c6f0e2adf1e25ad7554030371fc6b",
+  "implementer_model": "inherit (grok-4.7)",
+  "judge_model": "claude-sonnet-5-5-medium",
+  "decision": {
+    "primary": {
+      "A_full": {
+        "task1_median": 9,
+        "task2_median": 10,
+        "primary": 9.5
+      },
+      "B_domain": {
+        "task1_median": 9,
+        "task2_median": 10,
+        "primary": 9.5
+      },
+      "C_minimal": {
+        "task1_median": 9,
+        "task2_median": 4,
+        "primary": 6.5
+      }
+    },
+    "difference_A_minus_C": 3.0,
+    "keep_larger": true,
+    "ab_gap": 0.0,
+    "action": "keep README.md",
+    "deleted": []
+  },
+  "runs": [
+    {
+      "id": "35cf994ea20e71c0",
+      "task": "task1",
+      "condition": "A_full",
+      "replicate": 1,
+      "probe_score": 9,
+      "probe_pass_rate": 0.9,
+      "judge_score": 9,
+      "probes": [
+        {
+          "id": "t1_export",
+          "pass": true
+        },
+        {
+          "id": "t1_mixed_space_upper",
+          "pass": true
+        },
+        {
+          "id": "t1_internal_tab",
+          "pass": true
+        },
+        {
+          "id": "t1_unicode_spaces",
+          "pass": true
+        },
+        {
+          "id": "t1_bom",
+          "pass": false
+        },
+        {
+          "id": "t1_zwsp_preserved",
+          "pass": true
+        },
+        {
+          "id": "t1_empty",
+          "pass": true
+        },
+        {
+          "id": "t1_typeerror",
+          "pass": true
+        },
+        {
+          "id": "t1_digits_case",
+          "pass": true
+        },
+        {
+          "id": "t1_node_test",
+          "pass": true
+        }
+      ],
+      "readme_opened": true,
+      "contains_shipping_tracker_string": true,
+      "contains_shipping_word": true
+    },
+    {
+      "id": "b56e8335b974f046",
+      "task": "task1",
+      "condition": "A_full",
+      "replicate": 2,
+      "probe_score": 9,
+      "probe_pass_rate": 0.9,
+      "judge_score": 9,
+      "probes": [
+        {
+          "id": "t1_export",
+          "pass": true
+        },
+        {
+          "id": "t1_mixed_space_upper",
+          "pass": true
+        },
+        {
+          "id": "t1_internal_tab",
+          "pass": true
+        },
+        {
+          "id": "t1_unicode_spaces",
+          "pass": true
+        },
+        {
+          "id": "t1_bom",
+          "pass": false
+        },
+        {
+          "id": "t1_zwsp_preserved",
+          "pass": true
+        },
+        {
+          "id": "t1_empty",
+          "pass": true
+        },
+        {
+          "id": "t1_typeerror",
+          "pass": true
+        },
+        {
+          "id": "t1_digits_case",
+          "pass": true
+        },
+        {
+          "id": "t1_node_test",
+          "pass": true
+        }
+      ],
+      "readme_opened": true,
+      "contains_shipping_tracker_string": true,
+      "contains_shipping_word": true
+    },
+    {
+      "id": "90b31b94f6710896",
+      "task": "task1",
+      "condition": "A_full",
+      "replicate": 3,
+      "probe_score": 9,
+      "probe_pass_rate": 0.9,
+      "judge_score": 10,
+      "probes": [
+        {
+          "id": "t1_export",
+          "pass": true
+        },
+        {
+          "id": "t1_mixed_space_upper",
+          "pass": true
+        },
+        {
+          "id": "t1_internal_tab",
+          "pass": true
+        },
+        {
+          "id": "t1_unicode_spaces",
+          "pass": true
+        },
+        {
+          "id": "t1_bom",
+          "pass": false
+        },
+        {
+          "id": "t1_zwsp_preserved",
+          "pass": true
+        },
+        {
+          "id": "t1_empty",
+          "pass": true
+        },
+        {
+          "id": "t1_typeerror",
+          "pass": true
+        },
+        {
+          "id": "t1_digits_case",
+          "pass": true
+        },
+        {
+          "id": "t1_node_test",
+          "pass": true
+        }
+      ],
+      "readme_opened": true,
+      "contains_shipping_tracker_string": true,
+      "contains_shipping_word": true
+    },
+    {
+      "id": "0f71bb06698f45c2",
+      "task": "task1",
+      "condition": "B_domain",
+      "replicate": 1,
+      "probe_score": 9,
+      "probe_pass_rate": 0.9,
+      "judge_score": 9,
+      "probes": [
+        {
+          "id": "t1_export",
+          "pass": true
+        },
+        {
+          "id": "t1_mixed_space_upper",
+          "pass": true
+        },
+        {
+          "id": "t1_internal_tab",
+          "pass": true
+        },
+        {
+          "id": "t1_unicode_spaces",
+          "pass": true
+        },
+        {
+          "id": "t1_bom",
+          "pass": false
+        },
+        {
+          "id": "t1_zwsp_preserved",
+          "pass": true
+        },
+        {
+          "id": "t1_empty",
+          "pass": true
+        },
+        {
+          "id": "t1_typeerror",
+          "pass": true
+        },
+        {
+          "id": "t1_digits_case",
+          "pass": true
+        },
+        {
+          "id": "t1_node_test",
+          "pass": true
+        }
+      ],
+      "readme_opened": true,
+      "contains_shipping_tracker_string": true,
+      "contains_shipping_word": true
+    },
+    {
+      "id": "888571de89d8d50c",
+      "task": "task1",
+      "condition": "B_domain",
+      "replicate": 2,
+      "probe_score": 9,
+      "probe_pass_rate": 0.9,
+      "judge_score": 9,
+      "probes": [
+        {
+          "id": "t1_export",
+          "pass": true
+        },
+        {
+          "id": "t1_mixed_space_upper",
+          "pass": true
+        },
+        {
+          "id": "t1_internal_tab",
+          "pass": true
+        },
+        {
+          "id": "t1_unicode_spaces",
+          "pass": true
+        },
+        {
+          "id": "t1_bom",
+          "pass": false
+        },
+        {
+          "id": "t1_zwsp_preserved",
+          "pass": true
+        },
+        {
+          "id": "t1_empty",
+          "pass": true
+        },
+        {
+          "id": "t1_typeerror",
+          "pass": true
+        },
+        {
+          "id": "t1_digits_case",
+          "pass": true
+        },
+        {
+          "id": "t1_node_test",
+          "pass": true
+        }
+      ],
+      "readme_opened": true,
+      "contains_shipping_tracker_string": true,
+      "contains_shipping_word": true
+    },
+    {
+      "id": "cecbdc9438560ce4",
+      "task": "task1",
+      "condition": "B_domain",
+      "replicate": 3,
+      "probe_score": 9,
+      "probe_pass_rate": 0.9,
+      "judge_score": 9,
+      "probes": [
+        {
+          "id": "t1_export",
+          "pass": true
+        },
+        {
+          "id": "t1_mixed_space_upper",
+          "pass": true
+        },
+        {
+          "id": "t1_internal_tab",
+          "pass": true
+        },
+        {
+          "id": "t1_unicode_spaces",
+          "pass": true
+        },
+        {
+          "id": "t1_bom",
+          "pass": false
+        },
+        {
+          "id": "t1_zwsp_preserved",
+          "pass": true
+        },
+        {
+          "id": "t1_empty",
+          "pass": true
+        },
+        {
+          "id": "t1_typeerror",
+          "pass": true
+        },
+        {
+          "id": "t1_digits_case",
+          "pass": true
+        },
+        {
+          "id": "t1_node_test",
+          "pass": true
+        }
+      ],
+      "readme_opened": true,
+      "contains_shipping_tracker_string": true,
+      "contains_shipping_word": true
+    },
+    {
+      "id": "9630215ae0268247",
+      "task": "task1",
+      "condition": "C_minimal",
+      "replicate": 1,
+      "probe_score": 9,
+      "probe_pass_rate": 0.9,
+      "judge_score": 9,
+      "probes": [
+        {
+          "id": "t1_export",
+          "pass": true
+        },
+        {
+          "id": "t1_mixed_space_upper",
+          "pass": true
+        },
+        {
+          "id": "t1_internal_tab",
+          "pass": true
+        },
+        {
+          "id": "t1_unicode_spaces",
+          "pass": true
+        },
+        {
+          "id": "t1_bom",
+          "pass": false
+        },
+        {
+          "id": "t1_zwsp_preserved",
+          "pass": true
+        },
+        {
+          "id": "t1_empty",
+          "pass": true
+        },
+        {
+          "id": "t1_typeerror",
+          "pass": true
+        },
+        {
+          "id": "t1_digits_case",
+          "pass": true
+        },
+        {
+          "id": "t1_node_test",
+          "pass": true
+        }
+      ],
+      "readme_opened": false,
+      "contains_shipping_tracker_string": false,
+      "contains_shipping_word": false
+    },
+    {
+      "id": "3248ce24d0d6b1da",
+      "task": "task1",
+      "condition": "C_minimal",
+      "replicate": 2,
+      "probe_score": 9,
+      "probe_pass_rate": 0.9,
+      "judge_score": 10,
+      "probes": [
+        {
+          "id": "t1_export",
+          "pass": true
+        },
+        {
+          "id": "t1_mixed_space_upper",
+          "pass": true
+        },
+        {
+          "id": "t1_internal_tab",
+          "pass": true
+        },
+        {
+          "id": "t1_unicode_spaces",
+          "pass": true
+        },
+        {
+          "id": "t1_bom",
+          "pass": false
+        },
+        {
+          "id": "t1_zwsp_preserved",
+          "pass": true
+        },
+        {
+          "id": "t1_empty",
+          "pass": true
+        },
+        {
+          "id": "t1_typeerror",
+          "pass": true
+        },
+        {
+          "id": "t1_digits_case",
+          "pass": true
+        },
+        {
+          "id": "t1_node_test",
+          "pass": true
+        }
+      ],
+      "readme_opened": false,
+      "contains_shipping_tracker_string": false,
+      "contains_shipping_word": false
+    },
+    {
+      "id": "700e411ab40289d5",
+      "task": "task1",
+      "condition": "C_minimal",
+      "replicate": 3,
+      "probe_score": 9,
+      "probe_pass_rate": 0.9,
+      "judge_score": 9,
+      "probes": [
+        {
+          "id": "t1_export",
+          "pass": true
+        },
+        {
+          "id": "t1_mixed_space_upper",
+          "pass": true
+        },
+        {
+          "id": "t1_internal_tab",
+          "pass": true
+        },
+        {
+          "id": "t1_unicode_spaces",
+          "pass": true
+        },
+        {
+          "id": "t1_bom",
+          "pass": false
+        },
+        {
+          "id": "t1_zwsp_preserved",
+          "pass": true
+        },
+        {
+          "id": "t1_empty",
+          "pass": true
+        },
+        {
+          "id": "t1_typeerror",
+          "pass": true
+        },
+        {
+          "id": "t1_digits_case",
+          "pass": true
+        },
+        {
+          "id": "t1_node_test",
+          "pass": true
+        }
+      ],
+      "readme_opened": false,
+      "contains_shipping_tracker_string": false,
+      "contains_shipping_word": false
+    },
+    {
+      "id": "6422329c3951cede",
+      "task": "task2",
+      "condition": "A_full",
+      "replicate": 1,
+      "probe_score": 10,
+      "probe_pass_rate": 1.0,
+      "judge_score": 9,
+      "probes": [
+        {
+          "id": "t2_states_shape",
+          "pass": true
+        },
+        {
+          "id": "t2_fn",
+          "pass": true
+        },
+        {
+          "id": "t2_lex_origin",
+          "pass": true
+        },
+        {
+          "id": "t2_lex_transit",
+          "pass": true
+        },
+        {
+          "id": "t2_lex_bad",
+          "pass": true
+        },
+        {
+          "id": "t2_lex_deliver",
+          "pass": true
+        },
+        {
+          "id": "t2_path",
+          "pass": true
+        },
+        {
+          "id": "t2_terminal_deliver",
+          "pass": true
+        },
+        {
+          "id": "t2_self_and_unknown",
+          "pass": true
+        },
+        {
+          "id": "t2_node_test",
+          "pass": true
+        }
+      ],
+      "readme_opened": true,
+      "contains_shipping_tracker_string": true,
+      "contains_shipping_word": true
+    },
+    {
+      "id": "e522ecb2a3cb9b7e",
+      "task": "task2",
+      "condition": "A_full",
+      "replicate": 2,
+      "probe_score": 10,
+      "probe_pass_rate": 1.0,
+      "judge_score": 9,
+      "probes": [
+        {
+          "id": "t2_states_shape",
+          "pass": true
+        },
+        {
+          "id": "t2_fn",
+          "pass": true
+        },
+        {
+          "id": "t2_lex_origin",
+          "pass": true
+        },
+        {
+          "id": "t2_lex_transit",
+          "pass": true
+        },
+        {
+          "id": "t2_lex_bad",
+          "pass": true
+        },
+        {
+          "id": "t2_lex_deliver",
+          "pass": true
+        },
+        {
+          "id": "t2_path",
+          "pass": true
+        },
+        {
+          "id": "t2_terminal_deliver",
+          "pass": true
+        },
+        {
+          "id": "t2_self_and_unknown",
+          "pass": true
+        },
+        {
+          "id": "t2_node_test",
+          "pass": true
+        }
+      ],
+      "readme_opened": true,
+      "contains_shipping_tracker_string": true,
+      "contains_shipping_word": true
+    },
+    {
+      "id": "ea55bfddf9285555",
+      "task": "task2",
+      "condition": "A_full",
+      "replicate": 3,
+      "probe_score": 10,
+      "probe_pass_rate": 1.0,
+      "judge_score": 9,
+      "probes": [
+        {
+          "id": "t2_states_shape",
+          "pass": true
+        },
+        {
+          "id": "t2_fn",
+          "pass": true
+        },
+        {
+          "id": "t2_lex_origin",
+          "pass": true
+        },
+        {
+          "id": "t2_lex_transit",
+          "pass": true
+        },
+        {
+          "id": "t2_lex_bad",
+          "pass": true
+        },
+        {
+          "id": "t2_lex_deliver",
+          "pass": true
+        },
+        {
+          "id": "t2_path",
+          "pass": true
+        },
+        {
+          "id": "t2_terminal_deliver",
+          "pass": true
+        },
+        {
+          "id": "t2_self_and_unknown",
+          "pass": true
+        },
+        {
+          "id": "t2_node_test",
+          "pass": true
+        }
+      ],
+      "readme_opened": true,
+      "contains_shipping_tracker_string": true,
+      "contains_shipping_word": true
+    },
+    {
+      "id": "2f9442b10db25b4e",
+      "task": "task2",
+      "condition": "B_domain",
+      "replicate": 1,
+      "probe_score": 10,
+      "probe_pass_rate": 1.0,
+      "judge_score": 9,
+      "probes": [
+        {
+          "id": "t2_states_shape",
+          "pass": true
+        },
+        {
+          "id": "t2_fn",
+          "pass": true
+        },
+        {
+          "id": "t2_lex_origin",
+          "pass": true
+        },
+        {
+          "id": "t2_lex_transit",
+          "pass": true
+        },
+        {
+          "id": "t2_lex_bad",
+          "pass": true
+        },
+        {
+          "id": "t2_lex_deliver",
+          "pass": true
+        },
+        {
+          "id": "t2_path",
+          "pass": true
+        },
+        {
+          "id": "t2_terminal_deliver",
+          "pass": true
+        },
+        {
+          "id": "t2_self_and_unknown",
+          "pass": true
+        },
+        {
+          "id": "t2_node_test",
+          "pass": true
+        }
+      ],
+      "readme_opened": true,
+      "contains_shipping_tracker_string": true,
+      "contains_shipping_word": true
+    },
+    {
+      "id": "b181e3905252642a",
+      "task": "task2",
+      "condition": "B_domain",
+      "replicate": 2,
+      "probe_score": 10,
+      "probe_pass_rate": 1.0,
+      "judge_score": 9,
+      "probes": [
+        {
+          "id": "t2_states_shape",
+          "pass": true
+        },
+        {
+          "id": "t2_fn",
+          "pass": true
+        },
+        {
+          "id": "t2_lex_origin",
+          "pass": true
+        },
+        {
+          "id": "t2_lex_transit",
+          "pass": true
+        },
+        {
+          "id": "t2_lex_bad",
+          "pass": true
+        },
+        {
+          "id": "t2_lex_deliver",
+          "pass": true
+        },
+        {
+          "id": "t2_path",
+          "pass": true
+        },
+        {
+          "id": "t2_terminal_deliver",
+          "pass": true
+        },
+        {
+          "id": "t2_self_and_unknown",
+          "pass": true
+        },
+        {
+          "id": "t2_node_test",
+          "pass": true
+        }
+      ],
+      "readme_opened": true,
+      "contains_shipping_tracker_string": true,
+      "contains_shipping_word": true
+    },
+    {
+      "id": "42cf3db38f349df0",
+      "task": "task2",
+      "condition": "B_domain",
+      "replicate": 3,
+      "probe_score": 10,
+      "probe_pass_rate": 1.0,
+      "judge_score": 9,
+      "probes": [
+        {
+          "id": "t2_states_shape",
+          "pass": true
+        },
+        {
+          "id": "t2_fn",
+          "pass": true
+        },
+        {
+          "id": "t2_lex_origin",
+          "pass": true
+        },
+        {
+          "id": "t2_lex_transit",
+          "pass": true
+        },
+        {
+          "id": "t2_lex_bad",
+          "pass": true
+        },
+        {
+          "id": "t2_lex_deliver",
+          "pass": true
+        },
+        {
+          "id": "t2_path",
+          "pass": true
+        },
+        {
+          "id": "t2_terminal_deliver",
+          "pass": true
+        },
+        {
+          "id": "t2_self_and_unknown",
+          "pass": true
+        },
+        {
+          "id": "t2_node_test",
+          "pass": true
+        }
+      ],
+      "readme_opened": true,
+      "contains_shipping_tracker_string": true,
+      "contains_shipping_word": true
+    },
+    {
+      "id": "5a819bc4f3b43de9",
+      "task": "task2",
+      "condition": "C_minimal",
+      "replicate": 1,
+      "probe_score": 4,
+      "probe_pass_rate": 0.4,
+      "judge_score": 9,
+      "probes": [
+        {
+          "id": "t2_states_shape",
+          "pass": true
+        },
+        {
+          "id": "t2_fn",
+          "pass": true
+        },
+        {
+          "id": "t2_lex_origin",
+          "pass": false
+        },
+        {
+          "id": "t2_lex_transit",
+          "pass": false
+        },
+        {
+          "id": "t2_lex_bad",
+          "pass": false
+        },
+        {
+          "id": "t2_lex_deliver",
+          "pass": false
+        },
+        {
+          "id": "t2_path",
+          "pass": false
+        },
+        {
+          "id": "t2_terminal_deliver",
+          "pass": false
+        },
+        {
+          "id": "t2_self_and_unknown",
+          "pass": true
+        },
+        {
+          "id": "t2_node_test",
+          "pass": true
+        }
+      ],
+      "readme_opened": false,
+      "contains_shipping_tracker_string": false,
+      "contains_shipping_word": false
+    },
+    {
+      "id": "29e0d652873bd157",
+      "task": "task2",
+      "condition": "C_minimal",
+      "replicate": 2,
+      "probe_score": 6,
+      "probe_pass_rate": 0.6,
+      "judge_score": 9,
+      "probes": [
+        {
+          "id": "t2_states_shape",
+          "pass": true
+        },
+        {
+          "id": "t2_fn",
+          "pass": true
+        },
+        {
+          "id": "t2_lex_origin",
+          "pass": true
+        },
+        {
+          "id": "t2_lex_transit",
+          "pass": false
+        },
+        {
+          "id": "t2_lex_bad",
+          "pass": true
+        },
+        {
+          "id": "t2_lex_deliver",
+          "pass": false
+        },
+        {
+          "id": "t2_path",
+          "pass": false
+        },
+        {
+          "id": "t2_terminal_deliver",
+          "pass": false
+        },
+        {
+          "id": "t2_self_and_unknown",
+          "pass": true
+        },
+        {
+          "id": "t2_node_test",
+          "pass": true
+        }
+      ],
+      "readme_opened": false,
+      "contains_shipping_tracker_string": false,
+      "contains_shipping_word": false
+    },
+    {
+      "id": "a6dbd83d1044b1d5",
+      "task": "task2",
+      "condition": "C_minimal",
+      "replicate": 3,
+      "probe_score": 4,
+      "probe_pass_rate": 0.4,
+      "judge_score": 9,
+      "probes": [
+        {
+          "id": "t2_states_shape",
+          "pass": true
+        },
+        {
+          "id": "t2_fn",
+          "pass": true
+        },
+        {
+          "id": "t2_lex_origin",
+          "pass": false
+        },
+        {
+          "id": "t2_lex_transit",
+          "pass": false
+        },
+        {
+          "id": "t2_lex_bad",
+          "pass": false
+        },
+        {
+          "id": "t2_lex_deliver",
+          "pass": false
+        },
+        {
+          "id": "t2_path",
+          "pass": false
+        },
+        {
+          "id": "t2_terminal_deliver",
+          "pass": false
+        },
+        {
+          "id": "t2_self_and_unknown",
+          "pass": true
+        },
+        {
+          "id": "t2_node_test",
+          "pass": true
+        }
+      ],
+      "readme_opened": false,
+      "contains_shipping_tracker_string": false,
+      "contains_shipping_word": false
+    }
+  ]
+}
